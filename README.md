@@ -41,6 +41,7 @@ VanDrishti is a student prototype that turns satellite thermal-anomaly detection
 21. [References and data-source credits](#references-and-data-source-credits)
 22. [Team members and responsibilities](#team-members-and-responsibilities)
 23. [Acknowledgement](#acknowledgement)
+24. [Contributing](#contributing)
 
 ## Event details
 
@@ -438,3 +439,11 @@ Statistics quoted in the presentation come from the news sources above. Images i
 ## Acknowledgement
 
 This project was prepared for SPACE OUT: Space Innovation Ideathon 2026 at GLA University, Mathura. We thank NASA FIRMS and NASA Earthdata for open access to fire-detection data, and the OpenStreetMap contributors for basemap data.
+
+## Contributing
+
+Contributions are welcome. Please read [CONTRIBUTING.md](CONTRIBUTING.md) before opening an issue or pull request. New contributors can start with issues labelled `good first issue`.
+
+For local setup, test commands, and optional NASA FIRMS configuration, see the [development setup guide](docs/DEVELOPMENT_SETUP.md).
+
+The contributor process and project boundaries are documented in [CONTRIBUTING.md](CONTRIBUTING.md) and [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md). A proposed, maintainer-reviewed task list is available in [docs/WOC2027_ISSUE_BACKLOG.md](docs/WOC2027_ISSUE_BACKLOG.md). These are proposals, not published GitHub issues.
