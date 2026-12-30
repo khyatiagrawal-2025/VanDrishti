@@ -296,6 +296,8 @@ python manage.py load_observations --csv PATH --data-type historical --dry-run
 python manage.py createsuperuser                     # optional, for /admin/
 ```
 
+See the [sample data and CSV import guide](docs/sample-data.md) for field names, validation rules and sample provenance.
+
 `load_observations` options: `--csv`, `--data-type {simulated,historical,real}`, `--clear`, `--dry-run`, `--filter-bounds`.
 
 ## Live hotspot data retrieval
