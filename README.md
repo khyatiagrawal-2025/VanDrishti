@@ -1,45 +1,49 @@
-# VanDrishti
+# 🌲 VanDrishti
+### See the Hotspots. Prioritise What Matters. Help Protect Our Forests.
 
-### Detect Early. Prioritise Smarter. Protect Forests.
+<p align="center">
+  <strong>A Winter of Code 2027 Open-Source Project</strong><br/>
+  <em>Satellite hotspot monitoring and decision support for the Nainital region, Uttarakhand</em>
+</p>
 
-A student-built, open-source project for monitoring satellite fire hotspots and helping people decide which locations may need attention first.
-
-**Nainital, Uttarakhand | Open Source Project**
-
-[Issues](https://github.com/khyatiagrawal-2025/VanDrishti/issues) · [Contributing Guide](CONTRIBUTING.md) · [Development Setup](docs/DEVELOPMENT_SETUP.md) · [License](LICENSE)
+<p align="center">
+  <a href="https://github.com/khyatiagrawal-2025/VanDrishti/issues">Issues</a> ·
+  <a href="CONTRIBUTING.md">Contributing</a> ·
+  <a href="docs/DEVELOPMENT_SETUP.md">Development Setup</a>
+</p>
 
 ---
 
-## 🌲 About VanDrishti
+## 🌍 About the Project
 
-Forest fires can be difficult to monitor, especially across large areas. Satellites can detect thermal hotspots, but every hotspot is not necessarily a forest fire.
+Forest fires can be difficult to monitor across large and remote areas. Satellite systems provide valuable thermal hotspot observations, but **not every hotspot represents an actual forest fire**.
 
-**VanDrishti** uses data from [NASA FIRMS](https://firms.modaps.eosdis.nasa.gov/) to collect satellite hotspot observations for the Nainital region. It then gives each observation an explainable priority score and displays the results on a map-based dashboard.
+**VanDrishti** brings satellite hotspot information into one place. It uses data from [NASA FIRMS](https://firms.modaps.eosdis.nasa.gov/) for the Nainital region, assigns each observation an explainable priority score, and presents the information through an interactive dashboard.
 
-The goal is simple: **make satellite hotspot information easier to understand and review.**
+Our aim is to make hotspot data easier to explore, understand and review — while keeping human verification at the centre.
 
-> **Important:** VanDrishti is currently a student prototype. A satellite hotspot is not a confirmed fire, and the priority score is not an official fire-risk assessment. Human verification is always needed.
+> **Project status:** VanDrishti is a student-built prototype. Satellite hotspots are not confirmed fires, and the priority score is not an official fire-risk assessment. Human verification is required.
 
-## ✨ What can you do with it?
+## ✨ Key Features
 
-- View satellite hotspot observations on an interactive map.
-- See priority levels and the factors behind each score.
-- Filter observations using available details.
-- View charts and summaries on the dashboard.
-- Create and update review cases.
-- Explore sample data even without a NASA FIRMS API key.
+- **Interactive hotspot map** — explore satellite observations on a map.
+- **Priority scoring** — view rule-based priority levels and the factors behind them.
+- **Observation filters** — narrow down observations using available details.
+- **Dashboard insights** — explore charts and summaries.
+- **Review cases** — create and update cases for observations that need attention.
+- **Sample data support** — explore the dashboard without a NASA FIRMS API key.
 
-## 🔄 How does it work?
+## 🔄 How It Works
 
-1. **Collect data** – Fetch satellite hotspot observations from NASA FIRMS.
-2. **Validate data** – Check coordinates and other observation details.
-3. **Prioritise** – Calculate a rule-based score using confidence, nearby detections, FRP, recency and a forest-area heuristic.
-4. **Visualise** – Display observations, scores and details on the dashboard.
-5. **Review** – Use the case workflow to keep track of observations that need attention.
+1. **Collect** — fetch satellite hotspot observations from NASA FIRMS.
+2. **Validate** — check coordinates and observation details.
+3. **Prioritise** — calculate a rule-based score using confidence, nearby detections, fire radiative power (FRP), recency and a forest-area heuristic.
+4. **Visualise** — display observations, scores and details on the dashboard.
+5. **Review** — use the case workflow to track observations that may need attention.
 
-## 🛠️ Tech Stack
+## 🧰 Technology Stack
 
-| Part | Technologies |
+| Area | Technologies |
 |---|---|
 | Backend | Python, Django |
 | Frontend | HTML, CSS, JavaScript, Bootstrap |
@@ -49,7 +53,13 @@ The goal is simple: **make satellite hotspot information easier to understand an
 | Satellite data | NASA FIRMS |
 | Testing | Django Test Framework |
 
-## 🚀 Run the project locally
+## 🚀 Getting Started
+
+### Prerequisites
+
+- Python installed on your system
+- Git
+- A NASA FIRMS MAP_KEY (optional; only needed to fetch live data)
 
 ### 1. Clone the repository
 
@@ -60,14 +70,14 @@ cd VanDrishti
 
 ### 2. Create and activate a virtual environment
 
-**Windows (PowerShell):**
+**Windows (PowerShell)**
 
 ```powershell
 python -m venv .venv
 .\.venv\Scripts\Activate.ps1
 ```
 
-**macOS / Linux:**
+**macOS / Linux**
 
 ```bash
 python3 -m venv .venv
@@ -80,16 +90,18 @@ source .venv/bin/activate
 pip install -r requirements.txt
 ```
 
-### 4. Set up environment variables
+### 4. Configure environment variables
 
-Copy the example file:
+Copy the example environment file.
 
-**Windows:**
+**Windows**
+
 ```powershell
 Copy-Item .env.example .env
 ```
 
-**macOS / Linux:**
+**macOS / Linux**
+
 ```bash
 cp .env.example .env
 ```
@@ -100,9 +112,9 @@ To fetch live satellite data, add your NASA FIRMS MAP_KEY to `.env`:
 FIRMS_MAP_KEY=your_api_key_here
 ```
 
-You can request a key from the [NASA FIRMS API page](https://firms.modaps.eosdis.nasa.gov/api/). Keep your `.env` file private. Never commit API keys.
+Get an API key from the [NASA FIRMS API page](https://firms.modaps.eosdis.nasa.gov/api/). Keep your `.env` file private and never commit API keys.
 
-### 5. Prepare the database and start the server
+### 5. Set up the database and run the server
 
 ```bash
 python manage.py migrate
@@ -122,7 +134,7 @@ After adding your NASA FIRMS key:
 python manage.py fetch_firms_hotspots --days 1
 ```
 
-## 📁 Project Structure
+## 🗂️ Project Structure
 
 ```text
 VanDrishti/
@@ -140,13 +152,12 @@ VanDrishti/
 │   └── tests.py            # Automated tests
 ├── docs/                   # Project documentation
 ├── manage.py
-├── requirements.txt
-└── README.md
+└── requirements.txt
 ```
 
-## 🧪 Run tests
+## 🧪 Run Tests
 
-To check the project and run its tests:
+Run Django's system check and automated tests:
 
 ```bash
 python manage.py check
@@ -157,36 +168,35 @@ python manage.py test
 
 Contributions from beginners and experienced developers are welcome!
 
-You can help with:
+You can contribute by:
 - Improving the dashboard and mobile responsiveness.
-- Fixing bugs and writing tests.
+- Fixing bugs and adding tests.
 - Improving documentation.
 - Working on the data pipeline and API.
 - Exploring geospatial data and hotspot prioritisation.
 
-**New to open source?** Start here:
+**New to open source? Start here:**
 
-1. Read [CONTRIBUTING.md](CONTRIBUTING.md).
+1. Read the [Contributing Guide](CONTRIBUTING.md).
 2. Browse the [open issues](https://github.com/khyatiagrawal-2025/VanDrishti/issues).
 3. Look for issues labelled **good first issue**.
-4. Comment on an issue before starting work, so the maintainer can guide you.
-5. Submit a pull request after making and testing your changes.
+4. Comment on an issue before starting, so the maintainer can guide you.
+5. Test your changes and submit a pull request.
 
-Please also follow our [Code of Conduct](CODE_OF_CONDUCT.md).
+Please follow our [Code of Conduct](CODE_OF_CONDUCT.md).
 
-## 🗺️ Current Scope & Limitations
+## 🧭 Current Scope & Limitations
 
 - The current focus is the Nainital region of Uttarakhand.
 - Satellite observations can include non-fire thermal activity and may contain false alerts.
 - The priority score uses prototype rules and has not yet been validated against confirmed fire records.
-- The forest-area component is currently a basic heuristic, not a detailed forest-boundary dataset.
+- The forest-area component is a basic heuristic, not a detailed forest-boundary dataset.
 - Weather integration, Sentinel-2 analysis and drone verification are future ideas, not current features.
-- This project is not an operational emergency-response system and is not ready for public deployment.
+- VanDrishti is not an operational emergency-response system and is not ready for public deployment.
 
-## 🔭 What's next?
+## 🔭 What's Next?
 
-Some areas to explore:
-
+Areas we hope to explore:
 - Improve data quality and hotspot validation.
 - Add better geospatial and forest-boundary information.
 - Evaluate the priority score using historical, independently verified records.
@@ -195,15 +205,16 @@ Some areas to explore:
 
 ## 👩‍💻 Maintainer
 
-**Khyati Agrawal**  
-[GitHub](https://github.com/khyatiagrawal-2025)
+**Khyati Agrawal** · [GitHub](https://github.com/khyatiagrawal-2025)
 
-## 🙌 Acknowledgements
+## 🙏 Acknowledgements
 
-- [NASA FIRMS](https://firms.modaps.eosdis.nasa.gov/) for satellite fire detection data.
+- [NASA FIRMS](https://firms.modaps.eosdis.nasa.gov/) for satellite hotspot data.
 - [NASA Earthdata](https://www.earthdata.nasa.gov/) for data documentation.
 - [OpenStreetMap](https://www.openstreetmap.org/) contributors for map data.
 
 ---
 
-If you find this project useful, consider giving it a ⭐
+<p align="center">
+  If you find VanDrishti interesting, consider giving the repository a ⭐
+</p>
