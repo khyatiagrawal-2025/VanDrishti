@@ -4,7 +4,7 @@ Thank you for considering a contribution. VanDrishti is a student-built Django p
 
 ## Before you start
 
-1. Read the [README](README.md), [development setup guide](docs/DEVELOPMENT_SETUP.md), and [Code of Conduct](CODE_OF_CONDUCT.md).
+1. Read the [README](README.md), [development setup guide](docs/DEVELOPMENT_SETUP.md), [testing guide](docs/TESTING.md), and [Code of Conduct](CODE_OF_CONDUCT.md).
 2. Give the [VanDrishti repository a ⭐](https://github.com/khyatiagrawal-2025/VanDrishti) to show your support.
 3. Click the **Fork** button at the top-right of the repository page to create your own copy.
 4. Check [open issues](https://github.com/khyatiagrawal-2025/VanDrishti/issues) and read the acceptance criteria.
@@ -36,6 +36,9 @@ Look for issues labelled `good first issue`. Suitable starting areas include:
    python manage.py test
    git diff --check
    ```
+
+See the [testing guide](docs/TESTING.md) for the environment needed, running a single test, and which parts of the suite require network access (the normal offline suite requires no API key).
+
 4. Push the branch to your fork:
    ```bash
    git push -u origin docs/your-change
