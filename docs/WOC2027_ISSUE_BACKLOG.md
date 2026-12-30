@@ -26,14 +26,14 @@ The `woc-2027` GitHub label has been created and applied to all three published 
 - **Files:** `hotspots/views.py`, `hotspots/urls.py`, tests, settings.
 - **Acceptance:** documented methods; explicit auth/authorization policy; CSRF retained for session auth or suitable alternative; tests cover anonymous, unauthorized, invalid-method, and valid requests.
 
-## 3. Make tile-proxy tests deterministic
-- **Difficulty:** Easy. **Labels:** `good first issue`, `testing`, `bug`.
+## 3. Make tile-proxy tests deterministic — completed in PR #11
+- **Status:** Merged into `main`; covered by the passing CI run.
 - **Problem:** valid tile test may call a live provider.
 - **Files:** views and tests.
 - **Acceptance:** no external request; primary/fallback/cache/error paths mocked; invalid coordinates tested; full suite works offline.
 
-## 4. Add GitHub Actions CI
-- **Difficulty:** Easy. **Labels:** `good first issue`, `testing`, `automation`.
+## 4. Add GitHub Actions CI — completed in PR #11
+- **Status:** Merged into `main`; Django checks, migration-drift check, and tests run on pushes and pull requests.
 - **Problem:** no workflow was present in the inspected tree.
 - **Files:** `.github/workflows/ci.yml`, `requirements.txt`.
 - **Acceptance:** run on PRs and pushes to main; install supported Python requirements; run Django check, migration drift check, and tests; no NASA key or live tile service needed.
@@ -44,8 +44,8 @@ The `woc-2027` GitHub label has been created and applied to all three published 
 - **Files:** views, dashboard JavaScript, tests.
 - **Acceptance:** documented page/page-size; count and pagination metadata; filters preserved; frontend handles empty/page states; invalid pages and stable ordering tested.
 
-## 6. Validate tile coordinates
-- **Difficulty:** Easy. **Labels:** `good first issue`, `bug`, `backend`.
+## 6. Validate tile coordinates — completed in PR #11
+- **Status:** Merged into `main`; x/y bounds are checked against the requested zoom level and invalid coordinates are tested.
 - **Problem:** x/y upper bounds relative to zoom are not checked.
 - **Files:** views and tests.
 - **Acceptance:** enforce x,y in [0, 2^z); invalid values return 400 without upstream call; cover z=0 and higher zoom.
