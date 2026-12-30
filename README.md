@@ -55,6 +55,10 @@ VanDrishti is a student prototype that turns satellite thermal-anomaly detection
 
 The presentation gives the theme and track only as "Theme 4, Track 4.2". The text in brackets describes how this project relates to them and is not an official title.
 
+## Project origin and ongoing development
+
+VanDrishti was originally developed by Team Clock it for SPACE OUT: Space Innovation Ideathon 2026 at GLA University. The repository is now maintained as an open-source project, with further improvements and contributor tasks organised through Winter of Code 2027. The ideathon is the project's origin; Winter of Code is part of its ongoing development.
+
 ## Overview
 
 NASA FIRMS publishes near-real-time satellite fire detections. In a busy fire season a region can show many detections at once, and not all of them are forest fires. VanDrishti sits between detection and action:
