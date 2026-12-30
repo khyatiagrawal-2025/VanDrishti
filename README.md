@@ -1,10 +1,14 @@
+<div align="center">
+
 # 🌲 VanDrishti
+
 ### See the Hotspots. Prioritise What Matters. Help Protect Our Forests.
 
-<p align="center">
-  <strong>A Winter of Code 2027 Open-Source Project</strong><br/>
-  <em>Satellite hotspot monitoring and decision support for the Nainital region, Uttarakhand</em>
-</p>
+**A Winter of Code 2027 Open-Source Project**
+
+*Satellite hotspot monitoring and decision support for the Nainital region, Uttarakhand*
+
+</div>
 
 <p align="center">
   <a href="https://github.com/khyatiagrawal-2025/VanDrishti/issues">Issues</a> ·
@@ -177,11 +181,12 @@ You can contribute by:
 
 **New to open source? Start here:**
 
-1. Read the [Contributing Guide](CONTRIBUTING.md).
-2. Browse the [open issues](https://github.com/khyatiagrawal-2025/VanDrishti/issues).
-3. Look for issues labelled **good first issue**.
-4. Comment on an issue before starting, so the maintainer can guide you.
-5. Test your changes and submit a pull request.
+1. Give the [VanDrishti repository a ⭐](https://github.com/khyatiagrawal-2025/VanDrishti) to show your support.
+2. Click **Fork** at the top-right of the repository page to create your own copy.
+3. Clone your fork and follow the [Contributing Guide](CONTRIBUTING.md).
+4. Browse the [open issues](https://github.com/khyatiagrawal-2025/VanDrishti/issues) and look for **good first issue** labels.
+5. Comment on an issue before starting, so the maintainer can guide you.
+6. Make and test your changes, push them to your fork, and open a pull request.
 
 Please follow our [Code of Conduct](CODE_OF_CONDUCT.md).
 
