@@ -39,6 +39,8 @@ Never commit `.env`, API keys, database files, local virtual environments, or ge
 
 ## Code and data conventions
 
+Before adding or changing sample rows, review the [sample data and CSV import guide](docs/sample-data.md) for accepted fields and source attribution.
+
 - Follow the existing Django structure; justify new dependencies.
 - Preserve the `data_nature` distinction: `real`, `historical`, and `simulated`.
 - Never describe simulated or historical examples as live observations.
