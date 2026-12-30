@@ -446,4 +446,4 @@ Contributions are welcome. Please read [CONTRIBUTING.md](CONTRIBUTING.md) before
 
 For local setup, test commands, and optional NASA FIRMS configuration, see the [development setup guide](docs/DEVELOPMENT_SETUP.md).
 
-The contributor process and project boundaries are documented in [CONTRIBUTING.md](CONTRIBUTING.md) and [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md). A proposed, maintainer-reviewed task list is available in [docs/WOC2027_ISSUE_BACKLOG.md](docs/WOC2027_ISSUE_BACKLOG.md). These are proposals, not published GitHub issues.
+The contributor process and project boundaries are documented in [CONTRIBUTING.md](CONTRIBUTING.md) and [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md). The [Winter of Code 2027 issue backlog](docs/WOC2027_ISSUE_BACKLOG.md) links to published tasks and records proposed follow-up work.
