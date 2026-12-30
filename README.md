@@ -1,18 +1,12 @@
-<div align="center">
-
-<img src="assets/vandrishti-banner.png" alt="VanDrishti banner" width="100%">
-
 # VanDrishti
 
 ### Detect Early. Prioritise Smarter. Protect Forests.
 
 A student-built, open-source project for monitoring satellite fire hotspots and helping people decide which locations may need attention first.
 
-**Nainital, Uttarakhand | Team Clock it | GLA University**
+**Nainital, Uttarakhand | Open Source Project**
 
-[Issues](https://github.com/khyatiagrawal-2025/VanDrishti/issues) · [Contributing Guide](CONTRIBUTING.md) · [Development Setup](docs/DEVELOPMENT_SETUP.md)
-
-</div>
+[Issues](https://github.com/khyatiagrawal-2025/VanDrishti/issues) · [Contributing Guide](CONTRIBUTING.md) · [Development Setup](docs/DEVELOPMENT_SETUP.md) · [License](LICENSE)
 
 ---
 
@@ -161,7 +155,7 @@ python manage.py test
 
 ## 🤝 Contributing
 
-We welcome contributions from beginners as well as experienced developers!
+Contributions from beginners and experienced developers are welcome!
 
 You can help with:
 - Improving the dashboard and mobile responsiveness.
@@ -175,7 +169,7 @@ You can help with:
 1. Read [CONTRIBUTING.md](CONTRIBUTING.md).
 2. Browse the [open issues](https://github.com/khyatiagrawal-2025/VanDrishti/issues).
 3. Look for issues labelled **good first issue**.
-4. Comment on an issue before starting work, so maintainers can guide you.
+4. Comment on an issue before starting work, so the maintainer can guide you.
 5. Submit a pull request after making and testing your changes.
 
 Please also follow our [Code of Conduct](CODE_OF_CONDUCT.md).
@@ -191,7 +185,7 @@ Please also follow our [Code of Conduct](CODE_OF_CONDUCT.md).
 
 ## 🔭 What's next?
 
-Some areas we would like to explore:
+Some areas to explore:
 
 - Improve data quality and hotspot validation.
 - Add better geospatial and forest-boundary information.
@@ -199,15 +193,10 @@ Some areas we would like to explore:
 - Explore weather and satellite imagery as additional context.
 - Make the project easier for new contributors to understand and improve.
 
-## 👥 Team
+## 👩‍💻 Maintainer
 
-**Team Clock it — GLA University, Mathura**
-
-| Member | Responsibility |
-|---|---|
-| Khyati Agrawal | Team Lead, Backend & Integration |
-| Nishank Chaudhary | Satellite Data & Geospatial Processing |
-| Anshika Agrawal | Frontend |
+**Khyati Agrawal**  
+[GitHub](https://github.com/khyatiagrawal-2025)
 
 ## 🙌 Acknowledgements
 
@@ -217,10 +206,4 @@ Some areas we would like to explore:
 
 ---
 
-<div align="center">
-
-**Built with curiosity and a goal to make forest monitoring more accessible.**
-
 If you find this project useful, consider giving it a ⭐
-
-</div>
