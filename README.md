@@ -128,7 +128,7 @@ python manage.py runserver
 
 Open **http://127.0.0.1:8000/** in your browser.
 
-The `load_observations` command loads sample data, so you can explore the dashboard without a live API key.
+The `load_observations` command loads sample data, so you can explore the dashboard without a live API key. See the [sample data and CSV import guide](docs/sample-data.md) for field names, validation rules and sample provenance.
 
 ### Fetch live hotspot data (optional)
 
