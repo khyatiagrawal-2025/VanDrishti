@@ -1,6 +1,18 @@
 # Winter of Code 2027 — proposed contributor backlog
 
-These are proposals based on source inspection of `main`, not existing GitHub issues. Reproduce each behaviour and confirm scope against the latest code before opening an issue.
+These are proposals based on source inspection of `main`. Reproduce each behaviour and confirm scope against the latest code before opening an issue.
+
+## Published contributor issues
+
+The following reviewed tasks are now open on GitHub:
+
+- [#8 — Make Django security settings environment-driven](https://github.com/khyatiagrawal-2025/VanDrishti/issues/8) — `bug`, `help wanted`.
+- [#9 — Document sample-data provenance and CSV schema](https://github.com/khyatiagrawal-2025/VanDrishti/issues/9) — `good first issue`, `documentation`.
+- [#10 — Improve dashboard keyboard accessibility and chart alternatives](https://github.com/khyatiagrawal-2025/VanDrishti/issues/10) — `accessibility`, `help wanted`.
+
+[PR #11](https://github.com/khyatiagrawal-2025/VanDrishti/pull/11) proposes deterministic tile-proxy tests, strict tile-coordinate validation, Django CI, and contributor workflow updates. Review and merge it before treating those improvements as part of `main`.
+
+The `woc-2027` programme tag is mentioned in issue descriptions, but the matching GitHub label still needs to be created in repository label settings.
 
 ## 1. Environment-driven, safe Django settings
 - **Difficulty:** Medium. **Labels:** `bug`, `help wanted`, `backend`, `security`.

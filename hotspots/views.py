@@ -729,7 +729,7 @@ def api_map_tile_proxy(request, z, x, y):
     import urllib.request
     import urllib.error
 
-    if not (0 <= z <= 19) or x < 0 or y < 0:
+    if not (0 <= z <= 19) or not (0 <= x < 2 ** z) or not (0 <= y < 2 ** z):
         return HttpResponse("Invalid tile coordinates", status=400)
 
     cache_key = f"{z}_{x}_{y}"

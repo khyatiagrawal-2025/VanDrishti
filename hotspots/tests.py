@@ -948,13 +948,30 @@ class FirmsApiAndTileProxyTest(TestCase):
         call_command("fetch_firms_hotspots", dry_run=True, sample_fallback=True)
 
     def test_api_map_tile_proxy_valid(self):
-        res = self.client.get(reverse("api_map_tile_proxy", kwargs={"z": 13, "x": 5904, "y": 3396}))
+        tile_bytes = b"\\x89PNG\\r\\n\\x1a\\n" + (b"test-tile" * 32)
+        mock_response = MagicMock()
+        mock_response.read.return_value = tile_bytes
+        mock_response.info.return_value = {}
+        mock_response.__enter__.return_value = mock_response
+
+        with patch("urllib.request.urlopen", return_value=mock_response):
+            with patch("hotspots.views.TILE_CACHE", {}):
+                res = self.client.get(reverse("api_map_tile_proxy", kwargs={"z": 13, "x": 5904, "y": 3396}))
+
         self.assertEqual(res.status_code, 200)
         self.assertEqual(res["Content-Type"], "image/png")
-        self.assertGreater(len(res.content), 200)
+        self.assertEqual(res.content, tile_bytes)
 
-    def test_api_map_tile_proxy_invalid_coords(self):
+    def test_api_map_tile_proxy_rejects_zoom_out_of_range(self):
         res = self.client.get(reverse("api_map_tile_proxy", kwargs={"z": 25, "x": 0, "y": 0}))
+        self.assertEqual(res.status_code, 400)
+
+    def test_api_map_tile_proxy_rejects_x_out_of_range(self):
+        res = self.client.get(reverse("api_map_tile_proxy", kwargs={"z": 2, "x": 4, "y": 0}))
+        self.assertEqual(res.status_code, 400)
+
+    def test_api_map_tile_proxy_rejects_y_out_of_range(self):
+        res = self.client.get(reverse("api_map_tile_proxy", kwargs={"z": 2, "x": 0, "y": 4}))
         self.assertEqual(res.status_code, 400)
 
     def test_api_refresh_telemetry_endpoint(self):
