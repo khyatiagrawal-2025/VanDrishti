@@ -1,18 +1,18 @@
 # Winter of Code 2027 — proposed contributor backlog
 
-These are proposals based on source inspection of `main`. Reproduce each behaviour and confirm scope against the latest code before opening an issue.
+These proposals were prepared from source inspection. Reproduce each behaviour and confirm scope against the latest code before starting work.
 
 ## Published contributor issues
 
 The following reviewed tasks are now open on GitHub:
 
-- [#8 — Make Django security settings environment-driven](https://github.com/khyatiagrawal-2025/VanDrishti/issues/8) — `bug`, `help wanted`.
-- [#9 — Document sample-data provenance and CSV schema](https://github.com/khyatiagrawal-2025/VanDrishti/issues/9) — `good first issue`, `documentation`.
-- [#10 — Improve dashboard keyboard accessibility and chart alternatives](https://github.com/khyatiagrawal-2025/VanDrishti/issues/10) — `accessibility`, `help wanted`.
+- [#8 — Make Django security settings environment-driven](https://github.com/khyatiagrawal-2025/VanDrishti/issues/8) — `bug`, `help wanted`, `woc-2027`.
+- [#9 — Document sample-data provenance and CSV schema](https://github.com/khyatiagrawal-2025/VanDrishti/issues/9) — `good first issue`, `documentation`, `woc-2027`.
+- [#10 — Improve dashboard keyboard accessibility and chart alternatives](https://github.com/khyatiagrawal-2025/VanDrishti/issues/10) — `accessibility`, `help wanted`, `woc-2027`.
 
-[PR #11](https://github.com/khyatiagrawal-2025/VanDrishti/pull/11) proposes deterministic tile-proxy tests, strict tile-coordinate validation, Django CI, and contributor workflow updates. Review and merge it before treating those improvements as part of `main`.
+[PR #11](https://github.com/khyatiagrawal-2025/VanDrishti/pull/11) was merged into `main` on 30 December 2026. It added deterministic tile-proxy tests, strict tile-coordinate validation, Django CI, and contributor workflow updates. The GitHub Actions run passed all 87 tests, the Django system check, and the migration-drift check.
 
-The `woc-2027` programme tag is mentioned in issue descriptions, but the matching GitHub label still needs to be created in repository label settings.
+The `woc-2027` GitHub label has been created and applied to all three published contributor issues (#8, #9, and #10).
 
 ## 1. Environment-driven, safe Django settings
 - **Difficulty:** Medium. **Labels:** `bug`, `help wanted`, `backend`, `security`.
