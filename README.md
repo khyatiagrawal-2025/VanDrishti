@@ -364,17 +364,17 @@ python manage.py check
 python manage.py test
 ```
 
-Results from running these on the repository snapshot used to prepare this README (Python 3.12.3, Django 6.1.2, on a machine with no outbound internet access):
+**Continuous integration:** GitHub Actions ran the checks below on 30 December 2026 (Python 3.12.16). The workflow completed successfully on the merged `main` commit.
 
 | Check | Result |
 |---|---|
-| `python manage.py check` | No issues |
-| `python manage.py makemigrations --check --dry-run` | No changes detected |
-| `python manage.py test` | 55 tests ran, 54 passed, 1 failed |
+| `python manage.py check` | Passed — no issues |
+| `python manage.py makemigrations --check --dry-run` | Passed — no changes detected |
+| `python manage.py test` | Passed — 87 tests |
 
-The one failure is `test_api_map_tile_proxy_valid`. It requests a real tile from OpenStreetMap, so it is expected to fail without internet access. It was not re-run on a connected machine, so its result there is unconfirmed.
+See the [Django CI run](https://github.com/khyatiagrawal-2025/VanDrishti/actions/runs/52771431608) for the recorded result.
 
-The tests cover models, scoring, the data pipeline, dashboard views, the API endpoints, response cases, management commands and mocked FIRMS responses. They check that the code behaves as written. They do not measure how well the ranking identifies real forest fires.
+The tests cover models, scoring, the data pipeline, dashboard views, API endpoints, response cases, management commands, and mocked external responses. They check that the code behaves as written. They do not measure how well the ranking identifies real forest fires.
 
 ## Actual results
 
