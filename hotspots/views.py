@@ -68,12 +68,14 @@ def get_surveillance_context(request, active_page="dashboard"):
     telemetry = TelemetrySync.objects.first()
     is_connected = False
     last_sync_time = None
+    last_successful_firms_sync=(telemetry.last_successful_firms_sync_at if telemetry else None)
 
     if telemetry and telemetry.status == "connected":
         is_connected = True
         last_sync_time = telemetry.last_sync_time
     elif total_count > 0:
-        is_connected = True
+        #fix1 True -> False
+        is_connected = False
         last_sync_time = observations_list[0].detected_at
 
     # Determine overall data mode for user clarity: simulated, historical, real, empty, or mixed
@@ -181,6 +183,7 @@ def get_surveillance_context(request, active_page="dashboard"):
         "distinct_ranges": distinct_ranges,
         "is_connected": is_connected,
         "last_sync_time": last_sync_time,
+        "last_successful_firms_sync":last_successful_firms_sync,
         "telemetry": telemetry,
         "active_page": active_page,
     }
@@ -335,8 +338,7 @@ def api_refresh_telemetry(request):
         telemetry.status = "connected"
         obs_count = Observation.objects.count()
         telemetry.observations_ingested = obs_count
-        telemetry.save()
-
+        telemetry.save(update_fields=["last_sync_time","status","observations_ingested"])
         return JsonResponse(
             {
                 "status": "success",

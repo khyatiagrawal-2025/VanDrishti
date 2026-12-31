@@ -142,6 +142,7 @@ class TelemetrySync(models.Model):
     last_sync_time = models.DateTimeField(null=True, blank=True)
     observations_ingested = models.IntegerField(default=0)
     notes = models.CharField(max_length=255, blank=True, default="")
+    last_successful_firms_sync_at= models.DateTimeField(null=True,blank=True)
 
     class Meta:
         verbose_name = "Telemetry Sync Status"

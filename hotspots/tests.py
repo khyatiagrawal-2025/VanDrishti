@@ -329,7 +329,31 @@ class DataPipelineTest(TestCase):
             if os.path.exists(temp_file.name):
                 os.remove(temp_file.name)
 
+class DashboardSyncTimeTest(TestCase):
+    def test_dashboard_displays_successful_sync_time(self):
+        sync_time = timezone.now()
 
+        TelemetrySync.objects.create(
+            division_name="Nainital Forest Division",
+            last_successful_firms_sync_at=sync_time,
+        )
+
+        response = self.client.get(reverse("dashboard"))
+
+        self.assertEqual(response.status_code, 200)
+        self.assertContains(response, "Last successful FIRMS sync")
+        self.assertEqual(
+            response.context["last_successful_firms_sync"],
+            sync_time,
+        )
+
+    def test_dashboard_without_sync_metadata(self):
+        response = self.client.get(reverse("dashboard"))
+
+        self.assertEqual(response.status_code, 200)
+        self.assertContains(
+            response, "No successful FIRMS sync recorded."
+        )
 
 class DashboardViewTest(TestCase):
     def setUp(self):
