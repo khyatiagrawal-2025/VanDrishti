@@ -10,6 +10,7 @@ from django.utils import timezone
 from django.urls import reverse
 from django.core.management import call_command
 from .models import Observation, ResponseCase, TelemetrySync
+from django.test import override_settings
 from .scoring import (
     calculate_priority_score,
     haversine_distance_km,
@@ -910,6 +911,53 @@ from unittest.mock import patch, MagicMock
 from io import BytesIO
 from django.core.management import call_command
 from hotspots.data_pipeline import fetch_firms_live_data
+
+
+@override_settings(FIRMS_MAP_KEY="TEST_KEY")
+class FirmsSyncTimestampTest(TestCase):
+    @patch("hotspots.acquisition.fetch_firms_csv")
+    def test_success_updates_timestamp(self, fetch):
+        old_time = timezone.now() - timedelta(days=1)
+        
+        telemetry = TelemetrySync.objects.create(
+            division_name="Nainital Forest Division",
+            last_successful_firms_sync_at=old_time,
+        )
+        fetch.return_value = {
+            "success": True,
+            "raw_data": "latitude,longitude,acq_date,acq_time\n",
+        }
+
+        self.client.post(reverse("api_refresh"))
+
+        telemetry.refresh_from_db()
+        self.assertGreater(
+            telemetry.last_successful_firms_sync_at,
+            old_time,
+        )
+
+    @patch("hotspots.acquisition.fetch_firms_csv")
+    def test_failure_preserves_timestamp(self, fetch):
+        old_time = timezone.now() - timedelta(days=1)
+
+        telemetry = TelemetrySync.objects.create(
+            division_name="Nainital Forest Division",
+            last_successful_firms_sync_at=old_time,
+        )
+
+        fetch.return_value = {
+            "success": False,
+            "status": "api_error",
+            "error": "Simulated failure",
+        }
+
+        self.client.post(reverse("api_refresh"))
+
+        telemetry.refresh_from_db()
+        self.assertEqual(
+            telemetry.last_successful_firms_sync_at,
+            old_time,
+        )
 
 
 class FirmsApiAndTileProxyTest(TestCase):

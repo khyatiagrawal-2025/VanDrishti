@@ -74,8 +74,7 @@ def get_surveillance_context(request, active_page="dashboard"):
         is_connected = True
         last_sync_time = telemetry.last_sync_time
     elif total_count > 0:
-        #fix1 True -> False
-        is_connected = False
+        is_connected = True
         last_sync_time = observations_list[0].detected_at
 
     # Determine overall data mode for user clarity: simulated, historical, real, empty, or mixed
