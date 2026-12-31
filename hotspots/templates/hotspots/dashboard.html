@@ -45,6 +45,14 @@
         <p class="vd-page-subtext">
             Continuous infrared thermal anomaly surveillance, explainable prototype priority ranking, and response tracking across the Nainital Division, Uttarakhand.
         </p>
+        <p class="vd-page-subtext">
+                {% if last_successful_firms_sync %}
+                    Last successful FIRMS sync
+                    {{ last_successful_firms_sync|date:"M d, Y · H:i" }} UTC
+                {% else %}
+                    No successful FIRMS sync recorded.
+                {% endif %}
+        </p>
     </div>
     <div class="vd-header-actions">
         <div class="vd-station-card">
@@ -629,7 +637,7 @@
                             Observation ID <i class="bi bi-arrow-down-up ms-1"></i>
                         </th>
                         <th scope="col" class="sortable" data-sort="date">
-                            Detected (UTC) <i class="bi bi-arrow-down-up ms-1"></i>
+                            Satellite acquisition time (UTC) <i class="bi bi-arrow-down-up ms-1"></i>
                         </th>
                         <th scope="col">Location &amp; Range</th>
                         <th scope="col">Satellite Source</th>

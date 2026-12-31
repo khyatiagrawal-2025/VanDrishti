@@ -473,6 +473,7 @@ def acquire_and_ingest_firms_hotspots(
                 },
             )
             telemetry.last_sync_time = now
+            telemetry.last_successful_firms_sync_at = now
             telemetry.status = "connected"
             telemetry.source_name = f"NASA FIRMS ({source})"
             telemetry.save()
@@ -594,6 +595,7 @@ def acquire_and_ingest_firms_hotspots(
         },
     )
     telemetry.last_sync_time = now
+    telemetry.last_successful_firms_sync_at = now
     telemetry.status = "connected"
     telemetry.source_name = f"NASA FIRMS ({source})"
     telemetry.observations_ingested = Observation.objects.count()
