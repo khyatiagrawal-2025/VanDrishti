@@ -213,7 +213,7 @@
 
 <!-- Surveillance Quick Command Hub -->
 <div class="row g-3 mb-4">
-    <div class="col-6 col-md-3">
+    <div class="col-12 col-sm-6 col-xl-3">
         <a href="{% url 'hotspots' %}" class="vd-nav-portal-card text-decoration-none">
             <div class="d-flex align-items-center gap-3">
                 <div class="vd-portal-icon bg-terracotta-subtle text-critical"><i class="bi bi-fire"></i></div>
@@ -225,7 +225,7 @@
             <i class="bi bi-chevron-right text-muted"></i>
         </a>
     </div>
-    <div class="col-6 col-md-3">
+    <div class="col-12 col-sm-6 col-xl-3">
         <a href="{% url 'map' %}" class="vd-nav-portal-card text-decoration-none">
             <div class="d-flex align-items-center gap-3">
                 <div class="vd-portal-icon bg-green-subtle text-forest"><i class="bi bi-map-fill"></i></div>
@@ -237,7 +237,7 @@
             <i class="bi bi-chevron-right text-muted"></i>
         </a>
     </div>
-    <div class="col-6 col-md-3">
+    <div class="col-12 col-sm-6 col-xl-3">
         <a href="{% url 'satellite' %}" class="vd-nav-portal-card text-decoration-none">
             <div class="d-flex align-items-center gap-3">
                 <div class="vd-portal-icon bg-amber-subtle text-warning-amber"><i class="bi bi-broadcast-pin"></i></div>
@@ -249,7 +249,7 @@
             <i class="bi bi-chevron-right text-muted"></i>
         </a>
     </div>
-    <div class="col-6 col-md-3">
+    <div class="col-12 col-sm-6 col-xl-3">
         <a href="{% url 'reports' %}" class="vd-nav-portal-card text-decoration-none">
             <div class="d-flex align-items-center gap-3">
                 <div class="vd-portal-icon bg-forest-soft text-forest"><i class="bi bi-shield-check"></i></div>
@@ -371,9 +371,9 @@
 <div class="row g-3 mb-4" id="analyticsSection">
 
     <!-- Chart 1: Priority Stratification (Donut) -->
-    <div class="col-12 col-lg-4">
+    <div class="col-12 col-lg-6 col-xl-4">
         <div class="vd-panel-card h-100 d-flex flex-column">
-            <div class="vd-panel-header d-flex justify-content-between align-items-center">
+            <div class="vd-panel-header d-flex flex-wrap justify-content-between align-items-center gap-2">
                 <span class="vd-panel-title">
                     <i class="bi bi-pie-chart me-2 text-forest"></i>Priority Stratification
                 </span>
@@ -449,9 +449,9 @@
     </div>
 
     <!-- Chart 2: Historical & Recent Timeline Trend -->
-    <div class="col-12 col-lg-5">
+    <div class="col-12 col-lg-6 col-xl-5">
         <div class="vd-panel-card h-100 d-flex flex-column">
-            <div class="vd-panel-header d-flex justify-content-between align-items-center">
+            <div class="vd-panel-header d-flex flex-wrap justify-content-between align-items-center gap-2">
                 <span class="vd-panel-title">
                     <i class="bi bi-graph-up me-2 text-forest"></i>Observation Timeline Trends
                 </span>
@@ -491,9 +491,9 @@
     </div>
 
     <!-- Chart 3: Score Distribution & Radiance Metrics -->
-    <div class="col-12 col-lg-3">
+    <div class="col-12 col-xl-3">
         <div class="vd-panel-card h-100 d-flex flex-column">
-            <div class="vd-panel-header d-flex justify-content-between align-items-center">
+            <div class="vd-panel-header d-flex flex-wrap justify-content-between align-items-center gap-2">
                 <span class="vd-panel-title">
                     <i class="bi bi-bar-chart-steps me-2 text-forest"></i>Score Distribution
                 </span>
@@ -561,7 +561,7 @@
             <div class="row g-2 align-items-end">
 
                 <!-- Search Input -->
-                <div class="col-12 col-md-3">
+                <div class="col-12 col-lg-4 col-xxl-3">
                     <label for="dashboardSearch" class="form-label vd-field-label">Search Hotspots</label>
                     <div class="input-group">
                         <span class="input-group-text bg-white border-end-0">
@@ -573,7 +573,7 @@
                 </div>
 
                 <!-- Priority Filter Dropdown -->
-                <div class="col-6 col-md-2">
+                <div class="col-12 col-sm-6 col-lg-4 col-xxl-2">
                     <label for="filterPriority" class="form-label vd-field-label">Priority</label>
                     <select id="filterPriority" class="form-select" data-vd-filter="priority">
                         <option value="all" selected>All Priorities</option>
@@ -584,7 +584,7 @@
                 </div>
 
                 <!-- Review Status Dropdown -->
-                <div class="col-6 col-md-2">
+                <div class="col-12 col-sm-6 col-lg-4 col-xxl-2">
                     <label for="filterStatus" class="form-label vd-field-label">Review Status</label>
                     <select id="filterStatus" class="form-select" data-vd-filter="status">
                         <option value="all" selected>All Statuses</option>
@@ -596,7 +596,7 @@
                 </div>
 
                 <!-- Confidence Filter Dropdown -->
-                <div class="col-6 col-md-2">
+                <div class="col-12 col-sm-6 col-lg-4 col-xxl-2">
                     <label for="filterConfidence" class="form-label vd-field-label">Confidence</label>
                     <select id="filterConfidence" class="form-select" data-vd-filter="confidence">
                         <option value="all" selected>All Levels</option>
@@ -607,7 +607,7 @@
                 </div>
 
                 <!-- Date Range Dropdown -->
-                <div class="col-6 col-md-2">
+                <div class="col-12 col-sm-6 col-lg-4 col-xxl-2">
                     <label for="filterDate" class="form-label vd-field-label">Observation Window</label>
                     <select id="filterDate" class="form-select" data-vd-filter="date-range">
                         <option value="all" selected>All Time</option>
@@ -618,10 +618,10 @@
                 </div>
 
                 <!-- Reset Filters Button -->
-                <div class="col-12 col-md-1">
+                <div class="col-12 col-lg-4 col-xxl-1">
                     <button type="button" id="dashboardFilterReset" class="btn btn-outline-secondary w-100 vd-btn-reset" title="Reset all filters">
                         <i class="bi bi-arrow-counterclockwise"></i>
-                        <span class="d-md-none ms-1">Reset</span>
+                        <span class="d-xxl-none ms-1">Reset</span>
                     </button>
                 </div>
 
