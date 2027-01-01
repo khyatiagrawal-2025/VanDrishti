@@ -192,7 +192,7 @@ Please follow our [Code of Conduct](CODE_OF_CONDUCT.md).
 
 ## 🧭 Current Scope & Limitations
 
-- The current focus is the Nainital region of Uttarakhand.
+- The current focus is the Nainital region of Uttarakhand. The default study-area bounding box is `79.10,29.10,79.80,29.65` (`west,south,east,north`, WGS84 decimal degrees), configurable via the `NAINITAL_BBOX` environment variable. It is a rectangular approximation, not the official Nainital Forest Division boundary, so it can include areas outside the division and exclude pockets inside it.
 - Satellite observations can include non-fire thermal activity and may contain false alerts.
 - The priority score uses prototype rules and has not yet been validated against confirmed fire records.
 - The forest-area component is a basic heuristic, not a detailed forest-boundary dataset.
